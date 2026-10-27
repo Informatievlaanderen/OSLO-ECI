@@ -2,14 +2,83 @@
   <content-header
     title="OSLO"
     href="https://www.vlaanderen.be/digitaal-vlaanderen"
-    subtitle="Frontend template"
+    subtitle="ECI conformiteitsscore"
   />
   <vl-layout>
     <vl-region>
       <vl-grid>
         <vl-column width="10" width-s="12">
-          <vl-title tag-name="h2" id="OSLO-Frontend">OSLO frontend</vl-title>
-          <vl-region v-html="data?.about" />
+          <vl-title tag-name="h1" tag-style="h2" mod-no-space-bottom>ECI conformiteitsscore</vl-title>
+          <introduction>
+            <p>
+              Beoordeel uw implementatie van een datastandaard aan de hand van
+              de 7 ECI-principes. Beantwoord elke vraag met
+              <strong>NOOIT</strong>, <strong>SOMS</strong> of <strong>ALTIJD</strong>.
+              Elk antwoord levert punten op (respectievelijk 0, 1 of 3 punten),
+              die gewogen per principe leiden tot een conformiteitsscore op 100.
+            </p>
+            <p class="vl-u-text--small">
+              {{ answeredCount }} van {{ totalQuestions }} vragen beantwoord
+            </p>
+          </introduction>
+
+          <vl-tabs :active-tab="activeTabIndex" :hash-change="false" @tab-change="onTabChange">
+            <vl-tab
+              v-for="(principle, index) in principles"
+              :key="principle.id"
+              :id="principle.id"
+              :label="`${index + 1}. ${principle.title}`"
+            >
+              <eci-question-group
+                :principle="principle"
+                :answers="answers"
+                @answer="onAnswer"
+              />
+
+              <div class="vl-u-spacer--medium step-nav">
+                <p class="vl-u-text--small step-nav__hint">
+                  <template v-if="!isCurrentStepComplete">
+                    Beantwoord eerst alle vragen van deze stap om verder te gaan
+                    (nog {{ currentStepRemaining }} te beantwoorden).
+                  </template>
+                  <template v-else>
+                    Deze stap is volledig beantwoord, je kan naar de volgende stap.
+                  </template>
+                </p>
+                <vl-button
+                  mod-secondary
+                  :mod-disabled="!isCurrentStepComplete"
+                  @on-click="goToNextStep"
+                >
+                  {{ isLastPrinciple ? 'Bekijk resultaat' : 'Volgende stap' }}
+                </vl-button>
+              </div>
+            </vl-tab>
+
+            <vl-tab id="resultaat" label="Resultaat">
+              <template v-if="hasAnswers">
+                <eci-assessment-report :result="reportResult" />
+              </template>
+              <template v-else>
+                <vl-alert mod-warning title="Nog geen antwoorden">
+                  <p>
+                    Beantwoord eerst minstens één vraag om een voorlopige score
+                    te zien. De score wordt na elk antwoord berekend.
+                  </p>
+                </vl-alert>
+              </template>
+
+              <vl-button
+                mod-secondary
+                mod-icon-before
+                icon="refresh"
+                a11y-label="Score en antwoorden wissen"
+                @on-click="reset"
+              >
+                Start opnieuw
+              </vl-button>
+            </vl-tab>
+          </vl-tabs>
         </vl-column>
       </vl-grid>
     </vl-region>
@@ -18,13 +87,81 @@
 </template>
 
 <script setup lang="ts">
-import type { Index } from '~/types/index'
+import type { AnswerOption, Principle } from '~/types/eci'
+import { PRINCIPLES } from '~/constants/eci-questions'
+import { useAssessment } from '~/composables/useAssessment'
 
-// Multiple queryContents require to await them all at the same time: https://github.com/nuxt/content/issues/1368
-const { data } = await useAsyncData('data', async () => {
-  const [data] = await Promise.all([
-    queryContent<Index>('/configuration').find(),
-  ])
-  return data[0]
+const { answers, answeredCount, totalQuestions, reportResult, setAnswer, reset } = useAssessment()
+
+const principles: Principle[] = PRINCIPLES
+
+// 0..6 zijn de principes, 7 is het resultaat
+const activeTabIndex = ref(0)
+
+/**
+ * Gebruik een stabiele boolean (aantal beantwoorde vragen) om het
+ * resultaat-paneel te tonen, niet de object-referentie van `result`:
+ * `result` is een computed die bij élk antwoord een nieuw object oplevert.
+ * Een `v-if="result"` zou het volledige rapport bij elke klik opnieuw
+ * opbouwen (radardiagram, balken, tabel) → flikkerende container.
+ */
+const hasAnswers = computed(() => answeredCount.value > 0)
+
+const isCurrentStepComplete = computed(() => {
+  const principle = principles[activeTabIndex.value]
+  if (!principle) {
+    return true
+  }
+  return principle.questions.every((question) => answers.value[question.id] !== undefined)
 })
+
+const currentStepRemaining = computed(() => {
+  const principle = principles[activeTabIndex.value]
+  if (!principle) {
+    return 0
+  }
+  return principle.questions.filter((question) => answers.value[question.id] === undefined).length
+})
+
+const isLastPrinciple = computed(() => activeTabIndex.value === principles.length - 1)
+
+const onAnswer = (questionId: string, option: AnswerOption): void => {
+  setAnswer(questionId, option)
+}
+
+const onTabChange = (tab: { id: string; index?: number }): void => {
+  // Houd de actieve stap-index in sync met de tabs-component, zodat het
+  // "Volgende stap"-knoppenlogica de juiste stap gebruikt, ook wanneer de
+  // gebruiker zelf op een tab klikt.
+  const index = tab.index ?? Math.max(0, principles.findIndex((p) => p.id === tab.id))
+  activeTabIndex.value = index
+}
+
+const goToNextStep = (): void => {
+  if (!isCurrentStepComplete.value) {
+    return
+  }
+  // Naar het resultaat of de volgende stap
+  activeTabIndex.value = Math.min(activeTabIndex.value + 1, principles.length)
+  // De vl-tabs component focust de tab-link bovenaan de pagina, waardoor de
+  // browser naar boven springt. Toon daarom na het wisselen het begin van de
+  // nieuwe stap in beeld.
+  nextTick(() => {
+    const panel = document.querySelector('[role="tabpanel"]:not([hidden])')
+    panel?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  })
+}
 </script>
+
+<style scoped lang="scss">
+.step-nav {
+  margin-top: 3.2rem;
+  padding-top: 2.4rem;
+  border-top: 0.1rem solid var(--vl-color-border);
+
+  &__hint {
+    margin: 0 0 1.2rem;
+    color: var(--vl-color-text-muted, rgba(0, 0, 0, 0.55));
+  }
+}
+</style>

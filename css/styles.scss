@@ -27,6 +27,18 @@ $vl-icon-font-location: "/assets/font/iconfont/";
   }
 }
 
+// De focus-outline op tab-panelen uitschakelen: bij het klikken op een
+// radiobutton krijgt het tabpanel focus en toont de design system een
+// outline rond het volledige paneel (zichtbaar als een "box"). De focus
+// is reeds duidelijk via het geselecteerde tab-label, dus die ring is niet nodig.
+@supports (outline-offset: 2px) {
+  .vl-tab__pane[role='tabpanel']:focus {
+    box-shadow: none;
+    outline: none;
+    outline-offset: 0;
+  }
+}
+
 .subtitle {
   font-weight: 400;
 }

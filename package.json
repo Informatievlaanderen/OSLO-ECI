@@ -13,6 +13,7 @@
     "generate": "nuxt generate",
     "lint:js": "eslint --ext \".js,.vue\" --ignore-path .gitignore .",
     "lint": "npm run lint:js",
+    "test": "ts-node --project test/tsconfig.json test/eci-score.test.ts",
     "prepare": "husky"
   },
   "resolutions": {

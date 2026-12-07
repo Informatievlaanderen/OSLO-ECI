@@ -5,3 +5,7 @@
 - 0.0.2
 
 * fix basepath of the application to /conformiteit
+
+- 0.0.3
+
+* Remove score indication from each question

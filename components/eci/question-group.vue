@@ -24,7 +24,6 @@
           @update:model-value="onAnswer(question.id, option)"
         >
           <span class="vl-u-display-block vl-u-text--bold">{{ option }}</span>
-          <span class="option-desc">{{ scoreFor(option) }} punten</span>
         </vl-radio>
       </div>
     </div>

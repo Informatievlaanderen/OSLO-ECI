@@ -6,8 +6,9 @@ export default defineNuxtConfig({
   ssr: true,
 
   app: {
+    baseURL: '/conformiteit',
     head: {
-      title: 'OSLO-frontend-template',
+      title: 'OSLO-conformiteit',
       htmlAttrs: {
         lang: 'nl',
       },

@@ -1,6 +1,7 @@
-* 1.0.2
+- 0.0.1
 
-- Bumped packages `@govflanders/vl-ui-design-system-style` and `@govflanders/vl-ui-design-system-vue3`
-- Added `compatibilityDate` to `nuxt.config.ts`
-  
+* first working version of the conformiteit questions
 
+- 0.0.2
+
+* fix basepath of the application to /conformiteit

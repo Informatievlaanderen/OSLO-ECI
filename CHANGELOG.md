@@ -9,3 +9,7 @@
 - 0.0.3
 
 * Remove score indication from each question
+
+- 0.0.4
+
+* Changed ECI conformiteit to OSLO conformiteit

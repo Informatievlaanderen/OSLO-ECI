@@ -2,13 +2,13 @@
   <content-header
     title="OSLO"
     href="https://www.vlaanderen.be/digitaal-vlaanderen"
-    subtitle="ECI conformiteitsscore"
+    subtitle="OSLO conformiteitsscore"
   />
   <vl-layout>
     <vl-region>
       <vl-grid>
         <vl-column width="10" width-s="12">
-          <vl-title tag-name="h1" tag-style="h2" mod-no-space-bottom>ECI conformiteitsscore</vl-title>
+          <vl-title tag-name="h1" tag-style="h2" mod-no-space-bottom>OSLO Conformiteitsscore</vl-title>
           <introduction>
             <p>
               Beoordeel uw implementatie van een datastandaard aan de hand van

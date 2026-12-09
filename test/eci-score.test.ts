@@ -6,22 +6,22 @@ import { SCORE_MAPPING } from '../constants/answer-options'
 
 const answersFrom = (scores: { points: number; maxPoints: number }[]): Record<string, AnswerOption> => {
   // Converteer een behaald puntenaantal naar een equivalente set antwoorden:
-  // vul per principe eerst ALTIJD (3), dan SOMS (1) in, rest NOOIT (0).
+  // vul per principe eerst VOLLEDIG (3), dan GEDEELTELIJK (1) in, rest ONVOLLEDIG (0).
   const answers: Record<string, AnswerOption> = {}
   PRINCIPLES.forEach((principle, index) => {
     const { points, maxPoints } = scores[index]
     let remaining = points
     principle.questions.forEach((question) => {
-      if (remaining >= SCORE_MAPPING.ALTIJD) {
-        answers[question.id] = 'ALTIJD'
-        remaining -= SCORE_MAPPING.ALTIJD
+      if (remaining >= SCORE_MAPPING.VOLLEDIG) {
+        answers[question.id] = 'VOLLEDIG'
+        remaining -= SCORE_MAPPING.VOLLEDIG
       }
-      else if (remaining >= SCORE_MAPPING.SOMS) {
-        answers[question.id] = 'SOMS'
-        remaining -= SCORE_MAPPING.SOMS
+      else if (remaining >= SCORE_MAPPING.GEDEELTELIJK) {
+        answers[question.id] = 'GEDEELTELIJK'
+        remaining -= SCORE_MAPPING.GEDEELTELIJK
       }
       else {
-        answers[question.id] = 'NOOIT'
+        answers[question.id] = 'ONVOLLEDIG'
       }
     })
     assert.equal(remaining, 0, `score ${points}/${maxPoints} voor ${principle.id} is niet representeerbaar`)
@@ -67,10 +67,10 @@ const cases = [
       { points: 3, maxPoints: 12 },
       { points: 1, maxPoints: 6 },
       { points: 0, maxPoints: 9 },
-      { points: 0, maxPoints: 12 },
+      { points: 6, maxPoints: 12 },
       { points: 2, maxPoints: 12 },
     ],
-    expected: 18.33,
+    expected: 20.83,
     level: 'Niet-conform',
   },
 ]
@@ -96,17 +96,17 @@ const allAnswers = (option: AnswerOption): Record<string, AnswerOption> => {
   return answers
 }
 
-const minimaal = calculateResult(allAnswers('SOMS'))
-assert.ok(minimaal)
-assert.equal(minimaal.levelKey, 'MINIMAAL')
-assert.ok(minimaal.totalScore >= 30 && minimaal.totalScore < 50, `SOMS-overal moet minimaal zijn, was ${minimaal.totalScore}`)
+const ontoereikend = calculateResult(allAnswers('GEDEELTELIJK'))
+assert.ok(ontoereikend)
+assert.equal(ontoereikend.levelKey, 'ONTOEREIKEND')
+assert.ok(ontoereikend.totalScore >= 30 && ontoereikend.totalScore < 50, `GEDEELTELIJK-overal moet ontoereikend zijn, was ${ontoereikend.totalScore}`)
 
-const volledig = calculateResult(allAnswers('ALTIJD'))
+const volledig = calculateResult(allAnswers('VOLLEDIG'))
 assert.ok(volledig)
 assert.equal(volledig.levelKey, 'VOLLEDIG')
 assert.equal(volledig.totalScore, 100)
 
-const niet = calculateResult(allAnswers('NOOIT'))
+const niet = calculateResult(allAnswers('ONVOLLEDIG'))
 assert.ok(niet)
 assert.equal(niet.levelKey, 'NIET')
 assert.equal(niet.totalScore, 0)

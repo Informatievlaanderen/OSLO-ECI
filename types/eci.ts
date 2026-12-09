@@ -21,9 +21,9 @@ export interface Principle {
 }
 
 export interface ScoreMapping {
-  NOOIT: number
-  SOMS: number
-  ALTIJD: number
+  ONVOLLEDIG: number
+  GEDEELTELIJK: number
+  VOLLEDIG: number
 }
 
 export interface PrincipleScore {
@@ -43,7 +43,7 @@ export interface AssessmentResult {
   /** Totale conformiteitsscore op 100 */
   totalScore: number
   level: string
-  levelKey: 'NIET' | 'MINIMAAL' | 'BASIS' | 'AANBEVOLEN' | 'UITSTEKEND' | 'VOLLEDIG'
+  levelKey: 'NIET' | 'ONTOEREIKEND' | 'BASIS' | 'AANBEVOLEN' | 'UITSTEKEND' | 'VOLLEDIG'
   levelDescription: string
   principleScores: PrincipleScore[]
   /** Aantal beantwoorde vragen op het totaal */

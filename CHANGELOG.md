@@ -13,3 +13,7 @@
 - 0.0.4
 
 * Changed ECI conformiteit to OSLO conformiteit
+
+- 1.0.0
+
+* Final version of the conformiteit questions, ready for production use

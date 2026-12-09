@@ -5,7 +5,7 @@
         <vl-alert
           :mod-success="result.levelKey === 'VOLLEDIG'"
           :mod-info="result.levelKey === 'UITSTEKEND' || result.levelKey === 'AANBEVOLEN'"
-          :mod-warning="result.levelKey === 'BASIS' || result.levelKey === 'MINIMAAL'"
+          :mod-warning="result.levelKey === 'BASIS' || result.levelKey === 'ONTOEREIKEND'"
           :mod-error="result.levelKey === 'NIET'"
           :title="`${result.level} — ${formatScore(result.totalScore)}%`"
         >
@@ -82,11 +82,11 @@
         <p>
           Op basis van het percentage worden de volgende niveaus bepaald:
           <strong>0-30% niet-conform</strong>,
-          <strong>30-50% minimaal</strong>,
+          <strong>30-50% ontoereikend</strong>,
           <strong>50-70% basis</strong>,
           <strong>70-90% aanbevolen</strong>,
           <strong>90-99% uitstekend</strong>,
-          <strong>100% volledig</strong>.
+          <strong>100% volledig conform</strong>.
         </p>
       </vl-column>
     </vl-grid>

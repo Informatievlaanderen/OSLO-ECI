@@ -13,7 +13,7 @@
             <p>
               Beoordeel uw implementatie van een datastandaard aan de hand van
               de 7 ECI-principes. Beantwoord elke vraag met
-              <strong>NOOIT</strong>, <strong>SOMS</strong> of <strong>ALTIJD</strong>.
+              <strong>ONVOLLEDIG</strong>, <strong>GEDEELTELIJK</strong> of <strong>VOLLEDIG</strong>.
               Elk antwoord levert punten op (respectievelijk 0, 1 of 3 punten),
               die gewogen per principe leiden tot een conformiteitsscore op 100.
             </p>

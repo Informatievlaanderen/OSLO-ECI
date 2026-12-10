@@ -8,21 +8,28 @@
     <vl-region>
       <vl-grid>
         <vl-column width="10" width-s="12">
-          <vl-title tag-name="h1" tag-style="h2" mod-no-space-bottom>OSLO Conformiteitsscore</vl-title>
+          <vl-title tag-name="h1" tag-style="h2" mod-no-space-bottom
+            >OSLO Conformiteitsscore</vl-title
+          >
           <introduction>
             <p>
               Beoordeel uw implementatie van een datastandaard aan de hand van
               de 7 ECI-principes. Beantwoord elke vraag met
-              <strong>ONVOLLEDIG</strong>, <strong>GEDEELTELIJK</strong> of <strong>VOLLEDIG</strong>.
-              Elk antwoord levert punten op (respectievelijk 0, 1 of 3 punten),
-              die gewogen per principe leiden tot een conformiteitsscore op 100.
+              <strong>ONVOLLEDIG</strong>, <strong>GEDEELTELIJK</strong> of
+              <strong>VOLLEDIG</strong>. Elk antwoord levert punten op
+              (respectievelijk 0, 1 of 3 punten), die gewogen per principe
+              leiden tot een conformiteitsscore op 100.
             </p>
             <p class="vl-u-text--small">
               {{ answeredCount }} van {{ totalQuestions }} vragen beantwoord
             </p>
           </introduction>
 
-          <vl-tabs :active-tab="activeTabIndex" :hash-change="false" @tab-change="onTabChange">
+          <vl-tabs
+            :active-tab="activeTabIndex"
+            :hash-change="false"
+            @tab-change="onTabChange"
+          >
             <vl-tab
               v-for="(principle, index) in principles"
               :key="principle.id"
@@ -42,7 +49,8 @@
                     (nog {{ currentStepRemaining }} te beantwoorden).
                   </template>
                   <template v-else>
-                    Deze stap is volledig beantwoord, je kan naar de volgende stap.
+                    Deze stap is volledig beantwoord, je kan naar de volgende
+                    stap.
                   </template>
                 </p>
                 <vl-button
@@ -79,6 +87,30 @@
               </vl-button>
             </vl-tab>
           </vl-tabs>
+          <div>
+            <p class="vl-u-text--small disclaimer">
+              De vragen zijn gebaseerd op
+              <a
+                href="https://github.com/Informatievlaanderen/OSLO-ECI/raw/refs/heads/main/documents/Conformiteitsscore%20-%20v1.0.0.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Conformiteitsscore v1.0.0</a
+              >,
+              <a
+                href="https://github.com/Informatievlaanderen/OSLO-ECI/raw/refs/heads/main/documents/werkkader%20voor%20Codelijsten%20v1.0.0.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Werkkader voor Codelijsten v1.0.0</a
+              >
+              en
+              <a
+                href="https://github.com/Informatievlaanderen/OSLO-ECI/raw/refs/heads/main/documents/werkkader%20voor%20Implementiemodellen%20v1.0.0.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Werkkader voor Implementiemodellen v1.0.0</a
+              >.
+            </p>
+          </div>
         </vl-column>
       </vl-grid>
     </vl-region>
@@ -91,7 +123,14 @@ import type { AnswerOption, Principle } from '~/types/eci'
 import { PRINCIPLES } from '~/constants/eci-questions'
 import { useAssessment } from '~/composables/useAssessment'
 
-const { answers, answeredCount, totalQuestions, reportResult, setAnswer, reset } = useAssessment()
+const {
+  answers,
+  answeredCount,
+  totalQuestions,
+  reportResult,
+  setAnswer,
+  reset,
+} = useAssessment()
 
 const principles: Principle[] = PRINCIPLES
 
@@ -112,7 +151,9 @@ const isCurrentStepComplete = computed(() => {
   if (!principle) {
     return true
   }
-  return principle.questions.every((question) => answers.value[question.id] !== undefined)
+  return principle.questions.every(
+    (question) => answers.value[question.id] !== undefined,
+  )
 })
 
 const currentStepRemaining = computed(() => {
@@ -120,10 +161,14 @@ const currentStepRemaining = computed(() => {
   if (!principle) {
     return 0
   }
-  return principle.questions.filter((question) => answers.value[question.id] === undefined).length
+  return principle.questions.filter(
+    (question) => answers.value[question.id] === undefined,
+  ).length
 })
 
-const isLastPrinciple = computed(() => activeTabIndex.value === principles.length - 1)
+const isLastPrinciple = computed(
+  () => activeTabIndex.value === principles.length - 1,
+)
 
 const onAnswer = (questionId: string, option: AnswerOption): void => {
   setAnswer(questionId, option)
@@ -133,7 +178,12 @@ const onTabChange = (tab: { id: string; index?: number }): void => {
   // Houd de actieve stap-index in sync met de tabs-component, zodat het
   // "Volgende stap"-knoppenlogica de juiste stap gebruikt, ook wanneer de
   // gebruiker zelf op een tab klikt.
-  const index = tab.index ?? Math.max(0, principles.findIndex((p) => p.id === tab.id))
+  const index =
+    tab.index ??
+    Math.max(
+      0,
+      principles.findIndex((p) => p.id === tab.id),
+    )
   activeTabIndex.value = index
 }
 
@@ -163,5 +213,10 @@ const goToNextStep = (): void => {
     margin: 0 0 1.2rem;
     color: var(--vl-color-text-muted, rgba(0, 0, 0, 0.55));
   }
+}
+
+.disclaimer {
+  margin-top: 1.2rem;
+  color: var(--vl-color-text-muted, rgba(0, 0, 0, 0.55));
 }
 </style>

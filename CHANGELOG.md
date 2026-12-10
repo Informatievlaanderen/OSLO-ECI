@@ -17,3 +17,7 @@
 - 1.0.0
 
 * Final version of the conformiteit questions, ready for production use
+
+- 1.0.1
+
+- Added links to the OSLO Conformiteit documentation

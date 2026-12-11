@@ -2,21 +2,6 @@
   <div v-if="result">
     <vl-grid mod-stacked>
       <vl-column width="12">
-        <vl-alert
-          :mod-success="result.levelKey === 'VOLLEDIG'"
-          :mod-info="result.levelKey === 'UITSTEKEND' || result.levelKey === 'AANBEVOLEN'"
-          :mod-warning="result.levelKey === 'BASIS' || result.levelKey === 'ONTOEREIKEND'"
-          :mod-error="result.levelKey === 'NIET'"
-          :title="`${result.level} — ${formatScore(result.totalScore)}%`"
-        >
-          <p>{{ result.levelDescription }}</p>
-          <p class="vl-u-text--small">
-            {{ result.answeredQuestions }} van {{ result.totalQuestions }} vragen beantwoord
-          </p>
-        </vl-alert>
-      </vl-column>
-
-      <vl-column width="12">
         <vl-title tag-name="h2" tag-style="h3">Score per toepassingsgebied</vl-title>
       </vl-column>
 
@@ -78,6 +63,21 @@
       </vl-column>
 
       <vl-column width="12">
+        <vl-alert
+          :mod-success="result.levelKey === 'VOLLEDIG'"
+          :mod-info="result.levelKey === 'UITSTEKEND' || result.levelKey === 'AANBEVOLEN'"
+          :mod-warning="result.levelKey === 'BASIS' || result.levelKey === 'ONTOEREIKEND'"
+          :mod-error="result.levelKey === 'NIET'"
+          :title="`${result.level} — ${formatScore(result.totalScore)}%`"
+        >
+          <p>{{ result.levelDescription }}</p>
+          <p class="vl-u-text--small">
+            {{ result.answeredQuestions }} van {{ result.totalQuestions }} vragen beantwoord
+          </p>
+        </vl-alert>
+      </vl-column>
+
+      <vl-column width="12">
         <vl-title tag-name="h2" tag-style="h3">Conformiteitsniveaus</vl-title>
         <p>
           Op basis van het percentage worden de volgende niveaus bepaald:
@@ -87,6 +87,12 @@
           <strong>70-90% aanbevolen</strong>,
           <strong>90-99% uitstekend</strong>,
           <strong>100% volledig conform</strong>.
+        </p>
+      </vl-column>
+
+      <vl-column width="12" class="report-footer">
+        <p class="vl-u-text--small">
+          Rapport gegenereerd op {{ generatedAt }} — OSLO Conformiteitsscore v{{ appVersion }}
         </p>
       </vl-column>
     </vl-grid>
@@ -102,6 +108,16 @@ defineProps<{
 
 const formatScore = (score: number): string =>
   score.toLocaleString('nl-BE', { maximumFractionDigits: 2 })
+
+const generatedAt = new Date().toLocaleDateString('nl-BE', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+
+const { public: { appVersion } } = useRuntimeConfig()
 </script>
 
 <style scoped lang="scss">
@@ -119,5 +135,13 @@ const formatScore = (score: number): string =>
 
 .table-wrapper {
   overflow-x: auto;
+}
+
+.report-footer {
+  margin-top: 2.4rem;
+  padding-top: 1.6rem;
+  border-top: 0.1rem solid var(--vl-color-border, #ccc);
+  text-align: center;
+  color: var(--vl-color-text-muted, rgba(0, 0, 0, 0.55));
 }
 </style>

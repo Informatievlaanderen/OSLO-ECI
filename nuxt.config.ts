@@ -54,6 +54,12 @@ export default defineNuxtConfig({
     '@types': fileURLToPath(new URL('./types', import.meta.url)),
   },
 
+  runtimeConfig: {
+    public: {
+      appVersion: '1.0.3',
+    },
+  },
+
   // Global CSS: https://nuxt.com/docs/api/configuration/nuxt-config#css
   css: ['~/css/styles.scss'],
 

@@ -76,15 +76,27 @@
                 </vl-alert>
               </template>
 
-              <vl-button
-                mod-secondary
-                mod-icon-before
-                icon="refresh"
-                a11y-label="Score en antwoorden wissen"
-                @on-click="reset"
-              >
-                Start opnieuw
-              </vl-button>
+              <div class="result-actions">
+                <vl-button
+                  v-if="hasAnswers"
+                  mod-secondary
+                  mod-icon-before
+                  icon="download"
+                  a11y-label="Rapport opslaan als PDF"
+                  @on-click="printReport"
+                >
+                  Opslaan als PDF
+                </vl-button>
+                <vl-button
+                  mod-secondary
+                  mod-icon-before
+                  icon="refresh"
+                  a11y-label="Score en antwoorden wissen"
+                  @on-click="reset"
+                >
+                  Start opnieuw
+                </vl-button>
+              </div>
             </vl-tab>
           </vl-tabs>
           <div>
@@ -122,6 +134,7 @@
 import type { AnswerOption, Principle } from '~/types/eci'
 import { PRINCIPLES } from '~/constants/eci-questions'
 import { useAssessment } from '~/composables/useAssessment'
+import { usePdfExport } from '~/composables/usePdfExport'
 
 const {
   answers,
@@ -131,6 +144,8 @@ const {
   setAnswer,
   reset,
 } = useAssessment()
+
+const { exportPdf } = usePdfExport()
 
 const principles: Principle[] = PRINCIPLES
 
@@ -186,6 +201,10 @@ const onTabChange = (tab: { id: string; index?: number }): void => {
   activeTabIndex.value = index
 }
 
+const printReport = (): void => {
+  exportPdf()
+}
+
 const goToNextStep = (): void => {
   if (!isCurrentStepComplete.value) {
     return
@@ -214,8 +233,44 @@ const goToNextStep = (): void => {
   }
 }
 
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 2.4rem;
+}
+
 .disclaimer {
   margin-top: 1.2rem;
   color: var(--vl-color-text-muted, rgba(0, 0, 0, 0.55));
+}
+
+@media print {
+  // Verberg alles behalve het resultaat-tabpanel
+  .head,
+  .content-footer,
+  .disclaimer,
+  .result-actions,
+  .step-nav,
+  .vl-tab__tab,
+  .vl-tab__pane:not([hidden]) ~ .vl-tab__pane {
+    display: none !important;
+  }
+
+  // Toon enkel het actieve tabpanel (resultaat)
+  .vl-tab__pane:not([hidden]) {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  // Pagina-instellingen
+  @page {
+    margin: 1.5cm;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
 }
 </style>

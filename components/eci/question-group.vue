@@ -1,6 +1,11 @@
 <template>
   <div>
-    <vl-title tag-name="h2" tag-style="h4" mod-no-space-bottom :id="`principe-${principle.id}`">
+    <vl-title
+      tag-name="h2"
+      tag-style="h4"
+      mod-no-space-bottom
+      :id="`principe-${principle.id}`"
+    >
       {{ principle.title }}
     </vl-title>
     <p>
@@ -8,13 +13,23 @@
       — {{ principle.explanation }}
     </p>
 
-    <vl-accordion title="Bekijk een voorbeeld" mod-more :open="false">
+    <vl-accordion class="vl-u-spacer--medium vl-u-spacer-top--medium" title="Bekijk een voorbeeld" mod-more :open="false">
       <p>{{ principle.example }}</p>
     </vl-accordion>
 
-    <div v-for="question in principle.questions" :key="question.id" class="vl-u-spacer--medium">
-      <p class="vl-u-text--bold" :id="`${question.id}-label`">{{ question.text }}</p>
-      <div class="vl-u-spacer--small" role="radiogroup" :aria-labelledby="`${question.id}-label`">
+    <div
+      v-for="question in principle.questions"
+      :key="question.id"
+      class="vl-u-spacer--medium"
+    >
+      <p class="vl-u-text--bold" :id="`${question.id}-label`">
+        {{ question.text }}
+      </p>
+      <div
+        class="vl-u-spacer--small"
+        role="radiogroup"
+        :aria-labelledby="`${question.id}-label`"
+      >
         <vl-radio
           v-for="option in options"
           :key="`${question.id}-${option}`"
@@ -46,12 +61,13 @@ const emit = defineEmits<{
 
 const options: AnswerOption[] = [...ANSWER_OPTIONS]
 
-const scoreFor = (option: AnswerOption): number => SCORE_MAPPING[option]
-
 const DESCRIPTION_MAP: Record<AnswerOption, string> = {
-  ONVOLLEDIG: 'De vereiste is niet gerealiseerd, niet aantoonbaar, alleen gepland, of het bewijs spreekt de claim tegen.',
-  GEDEELTELIJK: 'Een relevant deel is gerealiseerd en aantoonbaar, maar dekking, publicatie, correctheid, of toepassing is onvolledig.',
-  VOLLEDIG: 'De vereiste is volledig gerealiseerd binnen de scope en ondersteund door actueel, controleerbaar bewijs.',
+  ONVOLLEDIG:
+    'De vereiste is niet gerealiseerd, niet aantoonbaar, alleen gepland, of het bewijs spreekt de claim tegen.',
+  GEDEELTELIJK:
+    'Een relevant deel is gerealiseerd en aantoonbaar, maar dekking, publicatie, correctheid, of toepassing is onvolledig.',
+  VOLLEDIG:
+    'De vereiste is volledig gerealiseerd binnen de scope en ondersteund door actueel, controleerbaar bewijs.',
 }
 
 const descriptionFor = (option: AnswerOption): string => DESCRIPTION_MAP[option]
@@ -105,6 +121,17 @@ const onAnswer = (questionId: string, option: AnswerOption): void => {
 :deep(.vl-radio__toggle:focus-visible + .vl-radio__label) {
   outline: 0.2rem solid var(--vl-theme-focus-outline-color, #3a78c6);
   outline-offset: 0.2rem;
+}
+
+// Voorbeeldtekst in de accordion als blockquote stijlen
+:deep(.vl-accordion__content p) {
+  padding: 1.2rem 1.6rem;
+  margin: 0;
+  border-left: 0.3rem solid var(--vl-theme-primary-color, #ffe615);
+  background: var(--vl-color-bg-tint, #f7f9fc);
+  line-height: 1.6;
+  border-radius: 0 0.4rem 0.4rem 0;
+  font-style: italic;
 }
 
 // Kleine grijze omschrijving onder de optienaam

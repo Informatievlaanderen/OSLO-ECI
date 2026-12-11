@@ -196,13 +196,13 @@ const formatValue = (value: number): string =>
 
   &__label {
     fill: currentColor;
-    font-size: 1.3rem;
+    font-size: 1.8rem;
     font-weight: 600;
   }
 
   &__value {
     fill: currentColor;
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     font-weight: 300;
   }
 }

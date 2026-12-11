@@ -20,13 +20,17 @@
 
 - 1.0.1
 
-- Added links to the OSLO Conformiteit documentation
+* Added links to the OSLO Conformiteit documentation
 
 - 1.0.2
 
-- Added small explanation about the value of each answer
+* Added small explanation about the value of each answer
 
 - 1.0.3
 
-- Fix: change ECI-principe to toepassingsgebied
+* Fix: change ECI-principe to toepassingsgebied
+* Fix: added more whitespace
 
+- 1.0.4
+
+* feat: added a print to pdf button

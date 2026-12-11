@@ -3,7 +3,7 @@
     <svg
       :viewBox="viewBox"
       role="img"
-      :aria-label="`Radardiagram van de scores per ECI-principe`"
+      :aria-label="`Radardiagram van de scores per toepassingsgebied`"
       class="radar-chart__svg"
     >
       <!-- raster rings -->

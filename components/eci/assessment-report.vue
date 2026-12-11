@@ -17,7 +17,7 @@
       </vl-column>
 
       <vl-column width="12">
-        <vl-title tag-name="h2" tag-style="h3">Score per principe</vl-title>
+        <vl-title tag-name="h2" tag-style="h3">Score per toepassingsgebied</vl-title>
       </vl-column>
 
       <vl-column width="6" width-s="12">
@@ -49,10 +49,10 @@
         <vl-title tag-name="h2" tag-style="h3">Gedetailleerd overzicht</vl-title>
         <div class="table-wrapper">
           <vl-data-table mod-zebra>
-            <caption class="vl-u-visually-hidden">Score per principe</caption>
+            <caption class="vl-u-visually-hidden">Score per toepassingsgebied</caption>
             <thead>
               <tr>
-                <th scope="col">Principe</th>
+                <th scope="col">Toepassingsgebied</th>
                 <th scope="col">Gewicht</th>
                 <th scope="col">Punten</th>
                 <th scope="col">Completie</th>

@@ -14,10 +14,10 @@
           <introduction>
             <p>
               Beoordeel uw implementatie van een datastandaard aan de hand van
-              de 7 ECI-principes. Beantwoord elke vraag met
+              de 7 toepassingsgebieden. Beantwoord elke vraag met
               <strong>ONVOLLEDIG</strong>, <strong>GEDEELTELIJK</strong> of
               <strong>VOLLEDIG</strong>. Elk antwoord levert punten op
-              (respectievelijk 0, 1 of 3 punten), die gewogen per principe
+              (respectievelijk 0, 1 of 3 punten), die gewogen per toepassingsgebied
               leiden tot een conformiteitsscore op 100.
             </p>
             <p class="vl-u-text--small">
@@ -134,7 +134,6 @@ const {
 
 const principles: Principle[] = PRINCIPLES
 
-// 0..6 zijn de principes, 7 is het resultaat
 const activeTabIndex = ref(0)
 
 /**

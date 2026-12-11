@@ -25,3 +25,8 @@
 - 1.0.2
 
 - Added small explanation about the value of each answer
+
+- 1.0.3
+
+- Fix: change ECI-principe to toepassingsgebied
+

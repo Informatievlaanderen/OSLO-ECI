@@ -1,10 +1,5 @@
 import type { Principle } from '~/types/eci'
 
-/**
- * Configuratie van de 7 ECI-principes en hun vragen,
- * zoals gedefinieerd in het ECI conformiteitsraamwerk.
- */
-
 export const PRINCIPLES: Principle[] = [
   {
     id: 'identificatoren',

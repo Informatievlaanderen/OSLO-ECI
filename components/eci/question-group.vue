@@ -24,6 +24,7 @@
           @update:model-value="onAnswer(question.id, option)"
         >
           <span class="vl-u-display-block vl-u-text--bold">{{ option }}</span>
+          <span class="option-desc">{{ descriptionFor(option) }}</span>
         </vl-radio>
       </div>
     </div>
@@ -46,6 +47,14 @@ const emit = defineEmits<{
 const options: AnswerOption[] = [...ANSWER_OPTIONS]
 
 const scoreFor = (option: AnswerOption): number => SCORE_MAPPING[option]
+
+const DESCRIPTION_MAP: Record<AnswerOption, string> = {
+  ONVOLLEDIG: 'De vereiste is niet gerealiseerd, niet aantoonbaar, alleen gepland, of het bewijs spreekt de claim tegen.',
+  GEDEELTELIJK: 'Een relevant deel is gerealiseerd en aantoonbaar, maar dekking, publicatie, correctheid, of toepassing is onvolledig.',
+  VOLLEDIG: 'De vereiste is volledig gerealiseerd binnen de scope en ondersteund door actueel, controleerbaar bewijs.',
+}
+
+const descriptionFor = (option: AnswerOption): string => DESCRIPTION_MAP[option]
 
 const onAnswer = (questionId: string, option: AnswerOption): void => {
   emit('answer', questionId, option)

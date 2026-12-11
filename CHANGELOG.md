@@ -21,3 +21,7 @@
 - 1.0.1
 
 - Added links to the OSLO Conformiteit documentation
+
+- 1.0.2
+
+- Added small explanation about the value of each answer
